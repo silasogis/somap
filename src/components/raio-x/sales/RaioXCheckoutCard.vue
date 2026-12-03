@@ -43,7 +43,7 @@
           Seu melhor e-mail
         </label>
         <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-          É para esse e-mail que enviaremos o seu link de acesso assim que o Pix for confirmado.
+          É para esse e-mail que enviaremos o link de acesso (liberado {{ PRAZO_LIBERACAO }} após o Pix).
         </p>
         <input
           id="checkout-email"
@@ -138,7 +138,7 @@
       </button>
 
       <p class="text-center text-[11px] text-gray-500 dark:text-gray-400">
-        Ambiente protegido · Pagamento via Pix com QR Code e código copia e cola.
+        Acesso liberado {{ PRAZO_LIBERACAO }} após o Pix · Pagamento único com QR Code e copia e cola.
       </p>
     </form>
   </div>
@@ -148,7 +148,7 @@
 import { ref, computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import TurnstileWidget from './TurnstileWidget.vue'
-import { formatarMoedaBRL, type RaioXPlanoConfig } from '../../../config/raioXPlans'
+import { PRAZO_LIBERACAO, formatarMoedaBRL, type RaioXPlanoConfig } from '../../../config/raioXPlans'
 import { publicRaioXService, PublicRaioXError } from '../../../services/publicRaioXService'
 import type { CriarPedidoResponse } from '../../../types/raioX'
 

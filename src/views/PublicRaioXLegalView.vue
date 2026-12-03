@@ -93,7 +93,7 @@
           <div>
             <h2 class="text-base font-bold text-gray-900 dark:text-white">4. Pagamento e confirmação</h2>
             <p class="mt-1">
-              O pagamento é realizado via Pix no valor exibido no momento do pedido. Assim que o pagamento for confirmado, o link de acesso é encaminhado para o e-mail informado pelo comprador. Em caso de dúvida sobre o pedido ou necessidade de suporte, entre em contato pelo e-mail
+              O pagamento é realizado via Pix no valor exibido no momento do pedido. Após a confirmação do pagamento, o link de acesso é encaminhado para o e-mail informado pelo comprador <strong>{{ PRAZO_LIBERACAO }}</strong>. Em caso de dúvida sobre o pedido ou necessidade de suporte, entre em contato pelo e-mail
               <a href="mailto:soliveira796@gmail.com" class="font-semibold text-amber-700 dark:text-amber-400 hover:underline">
                 soliveira796@gmail.com
               </a>.
@@ -181,6 +181,7 @@
 <script setup lang="ts">
 import { onMounted, nextTick, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
+import { PRAZO_LIBERACAO } from '../config/raioXPlans'
 import RaioXFooter from '../components/raio-x/sales/RaioXFooter.vue'
 
 const route = useRoute()

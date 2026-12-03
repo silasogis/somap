@@ -23,19 +23,31 @@
 
     <div class="p-5 sm:p-7 space-y-6">
       <!-- Aviso principal de entrega por e-mail -->
-      <div
-        role="status"
-        class="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-900/50 p-4 flex items-start gap-3"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-        </svg>
-        <div class="text-xs sm:text-sm text-amber-950 dark:text-amber-100 leading-relaxed">
-          <p class="font-bold">
-            Assim que o pagamento for confirmado, você recebe o link de acesso por e-mail.
-          </p>
-          <p class="mt-1 text-xs text-amber-800 dark:text-amber-200/90">
-            Enviaremos para <strong class="break-all">{{ email }}</strong>. Lembre-se de conferir também a caixa de spam.
+      <div class="space-y-3">
+        <div
+          role="status"
+          class="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-900/50 p-4 flex items-start gap-3"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <div class="text-xs sm:text-sm text-amber-950 dark:text-amber-100 leading-relaxed">
+            <p class="font-bold">
+              Link de acesso enviado para o seu e-mail
+            </p>
+            <p class="mt-0.5 text-xs text-amber-800 dark:text-amber-200/90">
+              E-mail cadastrado: <strong class="break-all">{{ email }}</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- Prazo de confirmação manual e spam -->
+        <div class="rounded-xl bg-gray-50 dark:bg-gray-800/70 border border-gray-200 dark:border-gray-700/80 px-4 py-3 flex items-start gap-2.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 dark:text-gray-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <p class="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+            Assim que o pagamento for confirmado, o link chega no seu e-mail <strong>{{ PRAZO_LIBERACAO }}</strong>. Confira também a caixa de spam ou lixo eletrônico.
           </p>
         </div>
       </div>
@@ -127,7 +139,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, onBeforeUnmount } from 'vue'
 import QRCode from 'qrcode'
-import { formatarMoedaBRL, type RaioXPlanoConfig } from '../../../config/raioXPlans'
+import { PRAZO_LIBERACAO, formatarMoedaBRL, type RaioXPlanoConfig } from '../../../config/raioXPlans'
 import type { CriarPedidoResponse } from '../../../types/raioX'
 
 const props = defineProps<{
