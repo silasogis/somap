@@ -145,11 +145,20 @@ flowchart TD
 
 ## ⚙️ Variáveis de Ambiente
 
-Para configurar as conexões com as APIs locais ou de produção, crie um arquivo `.env.local` na raiz do projeto (baseando-se no `.env.production.example`):
+Para configurar as conexões com as APIs locais ou de produção, crie um arquivo `.env.local` na raiz do projeto usando [.env.example](.env.example) como base (ou [.env.production.example](.env.production.example) para produção):
 
 ```env
-# Backend FastAPI (Rotas, Auth, Workspaces)
-VITE_API_BASE_URL=https://api.somaping.online
+# Backend FastAPI (Rotas, Auth, Workspaces e Raio-X)
+# Em dev, deixe vazio para usar o proxy do Vite (/api -> http://localhost:8000, sem CORS).
+# Em produção, use: https://api.somaping.online
+VITE_API_BASE_URL=
+
+# Cloudflare Turnstile (formulário Pix do Raio-X)
+# Em dev com TURNSTILE_ENABLED=false no backend, pode ficar vazio.
+VITE_TURNSTILE_SITE_KEY=
+
+# Ativar/Desativar Mocks do MSW (opt-in: só liga com true em `npm run dev`; nunca roda em produção)
+VITE_USE_MOCKS=false
 
 # GeoServer (Serviços OGC WMS / WFS)
 VITE_GEO_BASE_URL=https://geo.somaping.online/geoserver
@@ -160,10 +169,20 @@ VITE_GEOCODING_API_URL=https://nominatim.somaping.online
 # Google Earth Engine Microservice (NDVI, Sentinel, Clima)
 VITE_GEE_API_BASE_URL=https://gee.somaping.online
 VITE_GEE_API_KEY=sua-chave-aqui
-
-# Ativar/Desativar Mocks do MSW (true para desenvolvimento offline)
-VITE_USE_MOCKS=false
 ```
+
+### Alternando entre Back-end Real e Mocks (MSW)
+
+O **Mock Service Worker (MSW)** é **opt-in**: só é iniciado em desenvolvimento (`npm run dev`) quando `VITE_USE_MOCKS=true` está definido, e nunca é incluído nem executado no build de produção (`import.meta.env.DEV` é eliminado pelo Vite).
+
+- **Usar o back-end real local (padrão):**
+  1. Suba o FastAPI em `http://localhost:8000`.
+  2. Mantenha `VITE_USE_MOCKS=false` (ou omitido) e `VITE_API_BASE_URL=` vazio no `.env.local`.
+  3. Rode `npm run dev` — o proxy do Vite encaminha automaticamente `/api/*` para `http://localhost:8000` sem problemas de CORS.
+- **Usar mocks locais (MSW, sem back-end rodando):**
+  1. Defina `VITE_USE_MOCKS=true` no `.env.local` (ou rode `VITE_USE_MOCKS=true npm run dev`).
+  2. O service worker será registrado no escopo `/somap/` (`[MSW] Mocking enabled.` no console do navegador).
+  3. Ao voltar para `VITE_USE_MOCKS=false`, a aplicação desregistra automaticamente qualquer `mockServiceWorker.js` ativo.
 
 ---
 
