@@ -25,34 +25,33 @@
     </header>
 
     <main class="flex-1 max-w-3xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 space-y-10">
-      <!-- Aviso de rascunho/placeholder para revisão -->
-      <div class="rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 px-4 py-3.5 text-xs text-amber-950 dark:text-amber-100 space-y-1">
-        <p class="font-bold">Documento base para revisão antes da publicação:</p>
-        <p>
-          Preencha os blocos destacados em amarelo abaixo (identificação do vendedor/responsável, canal de contato e política de reembolso) antes de divulgar amplamente a página de vendas.
-        </p>
-      </div>
-
-      <!-- IDENTIFICAÇÃO DO VENDEDOR / RESPONSÁVEL (PLACEHOLDER DESTACADO) -->
+      <!-- IDENTIFICAÇÃO DO RESPONSÁVEL -->
       <section
         aria-label="Identificação do responsável"
-        class="rounded-2xl border-2 border-dashed border-amber-400 dark:border-amber-700 bg-amber-50/70 dark:bg-amber-950/30 p-5 space-y-2.5"
+        class="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm space-y-2.5"
       >
-        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-200 dark:bg-amber-900/60 text-amber-950 dark:text-amber-200">
-          Preencher antes de publicar · Identificação do Vendedor
+        <span class="inline-flex items-center text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+          Identificação do responsável
         </span>
-        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-gray-800 dark:text-gray-200">
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-gray-800 dark:text-gray-200">
           <div>
-            <dt class="font-bold text-gray-600 dark:text-gray-400 text-xs">Nome ou Razão Social</dt>
-            <dd class="font-mono font-semibold text-amber-900 dark:text-amber-200">[INSERIR NOME COMPLETO OU RAZÃO SOCIAL]</dd>
+            <dt class="font-semibold text-gray-500 dark:text-gray-400 text-xs">Razão Social</dt>
+            <dd class="font-semibold text-gray-900 dark:text-white mt-0.5">46.566.490 SILAS DE OLIVEIRA NASCIMENTO</dd>
           </div>
           <div>
-            <dt class="font-bold text-gray-600 dark:text-gray-400 text-xs">CPF ou CNPJ</dt>
-            <dd class="font-mono font-semibold text-amber-900 dark:text-amber-200">[INSERIR CPF OU CNPJ]</dd>
+            <dt class="font-semibold text-gray-500 dark:text-gray-400 text-xs">CNPJ</dt>
+            <dd class="font-semibold text-gray-900 dark:text-white mt-0.5 tabular-nums">46.566.490/0001-99</dd>
           </div>
           <div class="sm:col-span-2">
-            <dt class="font-bold text-gray-600 dark:text-gray-400 text-xs">E-mail de contato, suporte e solicitações LGPD</dt>
-            <dd class="font-mono font-semibold text-amber-900 dark:text-amber-200">[INSERIR E-MAIL DE CONTATO]</dd>
+            <dt class="font-semibold text-gray-500 dark:text-gray-400 text-xs">E-mail de contato, suporte e solicitações LGPD</dt>
+            <dd class="mt-0.5">
+              <a
+                href="mailto:soliveira796@gmail.com"
+                class="font-semibold text-amber-700 dark:text-amber-400 hover:underline break-all"
+              >
+                soliveira796@gmail.com
+              </a>
+            </dd>
           </div>
         </dl>
       </section>
@@ -63,7 +62,7 @@
           Termos de Uso — Raio-X do Ponto
         </h1>
         <p class="text-xs text-gray-500 dark:text-gray-400">
-          Última atualização: [INSERIR DATA] · Versão preliminar para revisão
+          Última atualização: 03/12/2026
         </p>
 
         <div class="space-y-5 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
@@ -71,8 +70,8 @@
             <h2 class="text-base font-bold text-gray-900 dark:text-white">1. Sobre o serviço</h2>
             <p class="mt-1">
               O Raio-X do Ponto é uma ferramenta digital oferecida por
-              <mark class="px-1 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-950 dark:text-amber-100 font-semibold">[INSERIR NOME OU RAZÃO SOCIAL]</mark>
-              (CPF/CNPJ <mark class="px-1 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-950 dark:text-amber-100 font-semibold">[INSERIR CPF OU CNPJ]</mark>)
+              <strong>46.566.490 SILAS DE OLIVEIRA NASCIMENTO</strong>
+              (CNPJ <strong>46.566.490/0001-99</strong>)
               para apoio à avaliação de pontos comerciais em Curitiba e Região Metropolitana (RMC), reunindo estimativas sobre domicílios no entorno, concorrentes próximos, dinamismo comercial e zoneamento urbano em Curitiba.
             </p>
           </div>
@@ -95,18 +94,17 @@
             <h2 class="text-base font-bold text-gray-900 dark:text-white">4. Pagamento e confirmação</h2>
             <p class="mt-1">
               O pagamento é realizado via Pix no valor exibido no momento do pedido. Assim que o pagamento for confirmado, o link de acesso é encaminhado para o e-mail informado pelo comprador. Em caso de dúvida sobre o pedido ou necessidade de suporte, entre em contato pelo e-mail
-              <mark class="px-1 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-950 dark:text-amber-100 font-semibold">[INSERIR E-MAIL DE CONTATO]</mark>.
+              <a href="mailto:soliveira796@gmail.com" class="font-semibold text-amber-700 dark:text-amber-400 hover:underline">
+                soliveira796@gmail.com
+              </a>.
             </p>
           </div>
 
-          <!-- POLÍTICA DE REEMBOLSO E DIREITO DE ARREPENDIMENTO (PLACEHOLDER DESTACADO) -->
+          <!-- POLÍTICA DE REEMBOLSO E DIREITO DE ARREPENDIMENTO -->
           <div
             id="reembolso"
-            class="scroll-mt-20 rounded-2xl border-2 border-dashed border-amber-400 dark:border-amber-700 bg-amber-50/60 dark:bg-amber-950/25 p-5 space-y-2"
+            class="scroll-mt-20 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm space-y-2"
           >
-            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-200 dark:bg-amber-900/60 text-amber-950 dark:text-amber-200">
-              Revisar antes de publicar · Política de Reembolso
-            </span>
             <h2 class="text-base font-bold text-gray-900 dark:text-white">
               5. Política de reembolso e direito de arrependimento (7 dias)
             </h2>
@@ -115,13 +113,10 @@
             </p>
             <p>
               Para solicitar o cancelamento e o reembolso dentro desse prazo, envie um e-mail para
-              <mark class="px-1 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-950 dark:text-amber-100 font-semibold">[INSERIR E-MAIL DE CONTATO]</mark>
-              informando o e-mail utilizado na compra, o código de referência do pedido e uma chave Pix para restituição. O reembolso será processado em até
-              <mark class="px-1 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-950 dark:text-amber-100 font-semibold">[INSERIR PRAZO DE ESTORNO, EX.: 5 DIAS ÚTEIS]</mark>
-              e o link de acesso associado será desativado.
-            </p>
-            <p class="text-xs text-gray-600 dark:text-gray-400">
-              [OBSERVAÇÃO PARA REVISÃO: avalie com seu jurídico se deseja detalhar alguma regra adicional após o prazo legal de 7 dias ou em caso de indisponibilidade técnica.]
+              <a href="mailto:soliveira796@gmail.com" class="font-semibold text-amber-700 dark:text-amber-400 hover:underline">
+                soliveira796@gmail.com
+              </a>
+              informando o e-mail utilizado na compra, o código de referência do pedido e uma chave Pix para restituição. O reembolso será processado em até <strong>5 dias úteis</strong> e o link de acesso associado será desativado.
             </p>
           </div>
         </div>
@@ -135,7 +130,7 @@
           Política de Privacidade
         </h2>
         <p class="text-xs text-gray-500 dark:text-gray-400">
-          Última atualização: [INSERIR DATA] · Versão preliminar para revisão
+          Última atualização: 03/12/2026
         </p>
 
         <div class="space-y-4 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
@@ -143,11 +138,12 @@
             <h3 class="text-base font-bold text-gray-900 dark:text-white">1. Controlador dos dados</h3>
             <p class="mt-1">
               O tratamento dos dados pessoais coletados nesta página é de responsabilidade de
-              <mark class="px-1 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-950 dark:text-amber-100 font-semibold">[INSERIR NOME OU RAZÃO SOCIAL]</mark>,
-              inscrito(a) no CPF/CNPJ sob o nº
-              <mark class="px-1 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-950 dark:text-amber-100 font-semibold">[INSERIR CPF OU CNPJ]</mark>,
+              <strong>46.566.490 SILAS DE OLIVEIRA NASCIMENTO</strong>,
+              inscrita no CNPJ sob o nº <strong>46.566.490/0001-99</strong>,
               com canal de contato em
-              <mark class="px-1 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-950 dark:text-amber-100 font-semibold">[INSERIR E-MAIL DE CONTATO]</mark>.
+              <a href="mailto:soliveira796@gmail.com" class="font-semibold text-amber-700 dark:text-amber-400 hover:underline">
+                soliveira796@gmail.com
+              </a>.
             </p>
           </div>
 
@@ -169,7 +165,9 @@
             <h3 class="text-base font-bold text-gray-900 dark:text-white">4. Direitos do titular (LGPD)</h3>
             <p class="mt-1">
               Nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você pode solicitar a confirmação, acesso, correção ou exclusão dos seus dados pessoais mantidos em nossos registros enviando mensagem para
-              <mark class="px-1 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-950 dark:text-amber-100 font-semibold">[INSERIR E-MAIL DE CONTATO]</mark>.
+              <a href="mailto:soliveira796@gmail.com" class="font-semibold text-amber-700 dark:text-amber-400 hover:underline">
+                soliveira796@gmail.com
+              </a>.
             </p>
           </div>
         </div>
