@@ -42,6 +42,7 @@ jobs:
           cp ./dist/index.html ./dist/404.html
         env:
           VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_URL }}
+          VITE_TURNSTILE_SITE_KEY: ${{ secrets.VITE_TURNSTILE_SITE_KEY }}
           VITE_GEO_BASE_URL: ${{ secrets.VITE_GEO_BASE_URL }}
           VITE_GEOCODING_API_URL: ${{ secrets.VITE_GEOCODING_API_URL }}
           VITE_GEE_API_KEY: ${{ secrets.VITE_GEE_API_KEY }}
