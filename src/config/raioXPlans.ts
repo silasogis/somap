@@ -1,3 +1,5 @@
+export const PRAZO_LIBERACAO = 'em até 2 horas, das 8h às 22h'
+
 export interface RaioXPlanoConfig {
   slug: string
   nome: string
