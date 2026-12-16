@@ -272,6 +272,27 @@
       <span>Clique no mapa ou digite um endereço acima para iniciar a análise</span>
     </div>
 
+    <!-- Botão de Pré-visualização e Exportação em PDF -->
+    <button
+      v-if="!store.isLoading && ((store.mode === 'direto' && store.raioXData) || (store.mode === 'descoberta' && store.descobertaData))"
+      type="button"
+      @click="isReportModalOpen = true"
+      class="w-full py-2.5 px-4 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white rounded-xl text-xs font-bold shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+      </svg>
+      <span>Visualizar / Exportar PDF</span>
+    </button>
+
+    <!-- Modal de Pré-visualização e Exportação A4 -->
+    <RaioXReportModal
+      :is-open="isReportModalOpen"
+      :store="store"
+      :address="searchQuery"
+      @close="isReportModalOpen = false"
+    />
+
     <!-- Rodapé simples -->
     <div class="text-[11px] text-gray-400 dark:text-gray-500 text-center pt-2 border-t border-gray-100 dark:border-gray-800/80">
       Raio-X do ponto · by SOMAP
@@ -285,12 +306,14 @@ import { geocodingService } from '../../services/geocodingService'
 import { publicRaioXService } from '../../services/publicRaioXService'
 import type { NominatimResult } from '../../types/geocoding'
 import type { DescobertaRankingItem } from '../../types/raioX'
+import RaioXReportModal from './RaioXReportModal.vue'
 
 const props = defineProps<{
   store: any
   isPublic?: boolean
 }>()
 
+const isReportModalOpen = ref(false)
 const searchQuery = ref('')
 const sugestoes = ref<NominatimResult[]>([])
 let searchTimeout: any = null
