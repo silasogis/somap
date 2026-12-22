@@ -19,6 +19,16 @@ const router = createRouter({
       component: () => import('../views/PublicRaioXView.vue')
     },
     {
+      path: '/raio-x/termos',
+      name: 'raio-x-termos',
+      component: () => import('../views/PublicRaioXLegalView.vue')
+    },
+    {
+      path: '/raio-x/privacidade',
+      name: 'raio-x-privacidade',
+      component: () => import('../views/PublicRaioXLegalView.vue')
+    },
+    {
       path: '/map',
       name: 'map',
       component: () => import('../views/MapView.vue'),

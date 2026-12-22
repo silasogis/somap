@@ -7,8 +7,9 @@ import App from './App.vue'
 import router from './router'
 
 async function enableMocking() {
-  // Se mocks estiverem desabilitados ou em produção, apenas limpa service workers antigos de mock
-  if (import.meta.env.VITE_USE_MOCKS === 'false' || import.meta.env.PROD) {
+  // MSW é estritamente opt-in em desenvolvimento (VITE_USE_MOCKS=true) e nunca entra em produção.
+  // Usar `import.meta.env.DEV` permite ao Vite eliminar o bundle de mocks no build de produção.
+  if (!import.meta.env.DEV || import.meta.env.VITE_USE_MOCKS !== 'true') {
     if ('serviceWorker' in navigator) {
       try {
         const registrations = await navigator.serviceWorker.getRegistrations()
@@ -32,11 +33,11 @@ async function enableMocking() {
 
   try {
     const { worker } = await import('./mocks/browser')
+    const currentBase = import.meta.env.BASE_URL || '/'
 
     // Remove apenas service workers legados de escopos conflitantes (ex: raiz '/') sem desregistrar o atual
     try {
       const registrations = await navigator.serviceWorker.getRegistrations()
-      const currentBase = import.meta.env.BASE_URL || '/'
       for (const registration of registrations) {
         const scopePath = new URL(registration.scope).pathname
         if (scopePath !== currentBase && registration.active?.scriptURL.includes('mockServiceWorker.js')) {
@@ -47,16 +48,19 @@ async function enableMocking() {
       console.warn('Não foi possível verificar registros de service worker:', err)
     }
 
-    // Timeout de segurança para evitar que o Safari fique travado indefinidamente na ativação do MSW
+    // Define o scope explicitamente igual ao BASE_URL (/somap/) para evitar SecurityError no navegador
     const startPromise = worker.start({
       serviceWorker: {
-        url: `${import.meta.env.BASE_URL}mockServiceWorker.js`
+        url: `${currentBase}mockServiceWorker.js`,
+        options: {
+          scope: currentBase,
+        },
       },
-      onUnhandledRequest: 'bypass'
+      onUnhandledRequest: 'bypass',
     })
 
     const timeoutPromise = new Promise((_, reject) =>
-      setTimeout(() => reject(new Error('MSW worker.start() timeout após 3s')), 3000)
+      setTimeout(() => reject(new Error('MSW worker.start() timeout após 5s')), 5000),
     )
 
     await Promise.race([startPromise, timeoutPromise])

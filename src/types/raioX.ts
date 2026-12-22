@@ -84,9 +84,32 @@ export interface DescobertaResult {
 export interface ConviteValidacao {
   valido: boolean
   nome: string
-  expira_em: string
+  expira_em: string | null
   limite_analises: number
   analises_usadas: number
   analises_restantes: number
+}
+
+export type ConviteMotivo = 'valido' | 'inexistente' | 'expirado' | 'esgotado'
+
+export type ConviteEstadoMotivo = 'sem_convite' | 'rate_limited' | ConviteMotivo
+
+export interface ConviteStatusResponse {
+  valido: boolean
+  motivo: ConviteMotivo
+  cotas_restantes: number
+  expira_em: string | null
+}
+
+export interface CriarPedidoPayload {
+  email: string
+  plano_slug: string
+  turnstile_token: string
+}
+
+export interface CriarPedidoResponse {
+  pedido_id: string
+  valor: number | string
+  pix_copia_e_cola: string
 }
 

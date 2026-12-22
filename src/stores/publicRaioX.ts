@@ -2,12 +2,20 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { publicRaioXService, PublicRaioXError } from '../services/publicRaioXService'
 import { RMC_BOUNDS } from './raioX'
-import type { Segmento, RaioXResult, DescobertaResult, ConcorrenteProps, ConviteValidacao } from '../types/raioX'
+import type {
+  Segmento,
+  RaioXResult,
+  DescobertaResult,
+  ConcorrenteProps,
+  ConviteValidacao,
+  ConviteEstadoMotivo,
+} from '../types/raioX'
 
 export const usePublicRaioXStore = defineStore('publicRaioX', () => {
   const convite = ref<string>('')
   const conviteInfo = ref<ConviteValidacao | null>(null)
-  const conviteStatus = ref<'idle' | 'validating' | 'valid' | 'invalid'>('idle')
+  const conviteStatus = ref<'idle' | 'validating' | 'sales' | 'valid' | 'error'>('idle')
+  const conviteMotivo = ref<ConviteEstadoMotivo | null>(null)
   const conviteError = ref<string | null>(null)
   const conviteErrorTitle = ref<string | null>(null)
 
@@ -30,64 +38,95 @@ export const usePublicRaioXStore = defineStore('publicRaioX', () => {
   } | null>(null)
 
   /**
-   * Valida o código do convite e carrega os segmentos caso válido.
+   * Consulta o status do convite (ou exibe a página de vendas quando não informado).
    */
   async function validar(codigo: string | null | undefined): Promise<boolean> {
     if (!codigo || !codigo.trim()) {
-      conviteStatus.value = 'invalid'
-      conviteErrorTitle.value = 'Convite não informado'
-      conviteError.value = 'Para acessar o Raio-X comercial, você precisa de um link de convite válido (ex.: /raio-x?convite=SEU_CODIGO).'
+      convite.value = ''
+      conviteInfo.value = null
+      conviteMotivo.value = 'sem_convite'
+      conviteStatus.value = 'sales'
+      conviteError.value = null
+      conviteErrorTitle.value = null
       return false
     }
 
     const trimmed = codigo.trim()
     convite.value = trimmed
     conviteStatus.value = 'validating'
+    conviteMotivo.value = null
     conviteError.value = null
     conviteErrorTitle.value = null
 
     try {
-      const info = await publicRaioXService.validarConvite(trimmed)
-      conviteInfo.value = info
-      conviteStatus.value = 'valid'
+      const status = await publicRaioXService.consultarStatusConvite(trimmed)
 
-      // Carrega a lista de segmentos públicos
-      await loadSegmentos()
-      return true
-    } catch (err: any) {
-      conviteStatus.value = 'invalid'
+      if (status.valido && status.motivo === 'valido') {
+        const cotas = Math.max(0, Number(status.cotas_restantes ?? 0))
+        conviteInfo.value = {
+          valido: true,
+          nome: '',
+          expira_em: status.expira_em ?? null,
+          limite_analises: cotas,
+          analises_usadas: 0,
+          analises_restantes: cotas,
+        }
+        conviteMotivo.value = 'valido'
+        conviteStatus.value = 'valid'
+
+        // Carrega a lista de segmentos públicos
+        await loadSegmentos()
+        return true
+      }
+
+      conviteInfo.value = null
+      conviteMotivo.value = status.motivo || 'inexistente'
+      conviteStatus.value = 'sales'
+      return false
+    } catch (err: unknown) {
       conviteInfo.value = null
 
       if (err instanceof PublicRaioXError) {
-        if (err.status === 404) {
-          conviteErrorTitle.value = 'Convite inválido'
-          conviteError.value = 'O código de convite informado não existe ou foi digitado incorretamente.'
-        } else if (err.status === 403) {
-          const detail = err.detail.toLowerCase()
-          if (detail.includes('expirou')) {
-            conviteErrorTitle.value = 'Convite expirado'
-            conviteError.value = 'A data de validade deste convite expirou. Solicite um novo link à equipe SOMAP.'
-          } else if (detail.includes('limite')) {
-            conviteErrorTitle.value = 'Limite de análises esgotado'
-            conviteError.value = 'Este convite já atingiu a quantidade máxima de análises disponíveis.'
-          } else if (detail.includes('desativado')) {
-            conviteErrorTitle.value = 'Convite desativado'
-            conviteError.value = 'Este convite foi desativado pela administração do SOMAP.'
-          } else {
-            conviteErrorTitle.value = 'Acesso não permitido'
-            conviteError.value = err.detail
-          }
+        if (err.status === 404 || err.status === 400 || err.status === 422) {
+          conviteMotivo.value = 'inexistente'
+          conviteStatus.value = 'sales'
+          return false
+        }
+
+        if (err.status === 429) {
+          conviteMotivo.value = 'rate_limited'
+          conviteStatus.value = 'sales'
+          return false
+        }
+
+        // Tela "Tentar novamente" apenas para 5xx, timeout ou erro de rede
+        conviteStatus.value = 'error'
+        if (err.isTimeout) {
+          conviteErrorTitle.value = 'Tempo de resposta esgotado'
+          conviteError.value = err.detail
+        } else if (err.isNetworkError) {
+          conviteErrorTitle.value = 'Serviço indisponível no momento'
+          conviteError.value = err.detail
         } else {
-          conviteErrorTitle.value = 'Erro de validação'
-          conviteError.value = err.detail || 'Não foi possível validar o convite.'
+          conviteErrorTitle.value = 'Serviço temporariamente indisponível'
+          conviteError.value = err.detail
         }
       } else {
+        conviteStatus.value = 'error'
         conviteErrorTitle.value = 'Falha na conexão'
-        conviteError.value = err?.message || 'Verifique sua conexão com a internet e tente novamente.'
+        conviteError.value = 'Não foi possível conectar ao servidor. Tente novamente em instantes.'
       }
 
       return false
     }
+  }
+
+  function abrirPaginaVendas() {
+    conviteInfo.value = null
+    conviteMotivo.value = 'sem_convite'
+    conviteStatus.value = 'sales'
+    conviteError.value = null
+    conviteErrorTitle.value = null
   }
 
   async function loadSegmentos() {
@@ -208,6 +247,7 @@ export const usePublicRaioXStore = defineStore('publicRaioX', () => {
     convite,
     conviteInfo,
     conviteStatus,
+    conviteMotivo,
     conviteError,
     conviteErrorTitle,
     isActive,
@@ -222,6 +262,7 @@ export const usePublicRaioXStore = defineStore('publicRaioX', () => {
     descobertaData,
     focusedCompetitor,
     validar,
+    abrirPaginaVendas,
     loadSegmentos,
     setMode,
     setPoint,

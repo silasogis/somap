@@ -9,7 +9,7 @@ export class ApiError extends Error {
 export async function apiFetch<T>(path: string, options?: RequestInit): Promise<T> {
   const authStore = useAuthStore()
   const token = authStore.token
-  const baseUrl = import.meta.env.VITE_API_BASE_URL ?? ''
+  const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
   const res = await fetch(`${baseUrl}/api${path}`, {
     ...options,
     headers: {
