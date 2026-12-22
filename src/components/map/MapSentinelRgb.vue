@@ -9,6 +9,8 @@ import XYZ from 'ol/source/XYZ'
 import GeoJSON from 'ol/format/GeoJSON'
 import { Style, Stroke, Fill } from 'ol/style'
 import Draw from 'ol/interaction/Draw'
+import { resolveGeeTileUrl } from '../../services/geeService'
+import { attachRoiClip } from '../../utils/olLayerClip'
 
 const map = inject<Ref<Map | null>>('olMap')
 const sentinelRgbStore = useSentinelRgbStore()
@@ -29,12 +31,14 @@ const roiLayer = new VectorLayer({
   }),
 })
 
-// Camada para renderizar os blocos (Tiles) RGB do Earth Engine
+// Camada para renderizar os blocos (Tiles) RGB com recorte visual client-side na ROI
 const rgbLayer = new TileLayer({
+  className: 'somap-clipped-rgb',
   zIndex: 80,
   opacity: sentinelRgbStore.tileOpacity,
   visible: false,
 })
+const detachRoiClip = attachRoiClip(rgbLayer, roiSource)
 
 let drawInteraction: Draw | null = null
 
@@ -149,7 +153,7 @@ const currentTileUrl = computed(() => {
   const data = sentinelRgbStore.rgbData
   if (!data) return null
   const tileInfo = (data.rgb_tiles?.[periodKey] || data.tiles?.[periodKey] || data.ndvi_tiles?.[periodKey])
-  return tileInfo?.tile_url || null
+  return resolveGeeTileUrl(tileInfo?.tile_url)
 })
 
 // Atualiza a fonte de dados da camada de Tiles RGB
@@ -196,6 +200,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  detachRoiClip()
   if (map?.value) {
     map.value.removeLayer(rgbLayer)
     map.value.removeLayer(roiLayer)

@@ -157,8 +157,8 @@ VITE_GEO_BASE_URL=https://geo.somaping.online/geoserver
 # Nominatim (Geocodificação direta e reversa)
 VITE_GEOCODING_API_URL=https://nominatim.somaping.online
 
-# Google Earth Engine Microservice (NDVI, Sentinel, Clima)
-VITE_GEE_API_BASE_URL=https://gee.somaping.online
+# API Core de Sensoriamento Remoto STAC/TiTiler (NDVI, Sentinel RGB, Clima, MapBiomas)
+VITE_CORE_API_BASE_URL=https://core.somaping.online
 VITE_GEE_API_KEY=sua-chave-aqui
 
 # Ativar/Desativar Mocks do MSW (true para desenvolvimento offline)
