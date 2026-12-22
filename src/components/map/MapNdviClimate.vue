@@ -9,6 +9,8 @@ import XYZ from 'ol/source/XYZ'
 import GeoJSON from 'ol/format/GeoJSON'
 import { Style, Stroke, Fill } from 'ol/style'
 import Draw from 'ol/interaction/Draw'
+import { resolveGeeTileUrl } from '../../services/geeService'
+import { attachRoiClip } from '../../utils/olLayerClip'
 
 const map = inject<Ref<Map | null>>('olMap')
 const ndviClimateStore = useNdviClimateStore()
@@ -29,12 +31,14 @@ const roiLayer = new VectorLayer({
   }),
 })
 
-// Camada para renderizar os blocos (Tiles) de NDVI do Earth Engine
+// Camada para renderizar os blocos (Tiles) de NDVI com recorte visual client-side na ROI
 const ndviLayer = new TileLayer({
+  className: 'somap-clipped-ndvi',
   zIndex: 80,
   opacity: ndviClimateStore.tileOpacity,
   visible: false,
 })
+const detachRoiClip = attachRoiClip(ndviLayer, roiSource)
 
 let drawInteraction: Draw | null = null
 
@@ -149,7 +153,7 @@ watch(() => ndviClimateStore.roi, (newRoi) => {
 // Computa a URL de Tiles correta para o período selecionado
 const currentTileUrl = computed(() => {
   const periodKey = ndviClimateStore.selectedPeriodKey
-  return ndviClimateStore.ndviData?.ndvi_tiles?.[periodKey]?.tile_url || null
+  return resolveGeeTileUrl(ndviClimateStore.ndviData?.ndvi_tiles?.[periodKey]?.tile_url)
 })
 
 // Atualiza a fonte de dados da camada de Tiles NDVI
@@ -196,6 +200,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  detachRoiClip()
   if (map?.value) {
     map.value.removeLayer(ndviLayer)
     map.value.removeLayer(roiLayer)

@@ -90,9 +90,23 @@ export class GeeApiError extends Error {
   }
 }
 
+export const DEFAULT_CORE_API_BASE_URL = 'https://core.somaping.online'
+
+export function getCoreApiBaseUrl(): string {
+  const rawBaseUrl = import.meta.env.VITE_CORE_API_BASE_URL || DEFAULT_CORE_API_BASE_URL
+  return rawBaseUrl.replace(/\/+$/, '')
+}
+
+export function resolveGeeTileUrl(tileUrl: string | null | undefined): string | null {
+  if (!tileUrl) return null
+  if (/^https?:\/\//i.test(tileUrl)) return tileUrl
+  const normalizedPath = tileUrl.startsWith('/') ? tileUrl : `/${tileUrl}`
+  return `${getCoreApiBaseUrl()}${normalizedPath}`
+}
+
 async function geeFetch<T>(path: string, body: any): Promise<T> {
-  const baseUrl = import.meta.env.VITE_GEE_API_BASE_URL || 'https://gee.somaping.online'
-  const apiKey = import.meta.env.VITE_GEE_API_KEY || 'dev-key-1'
+  const baseUrl = getCoreApiBaseUrl()
+  const apiKey = import.meta.env.VITE_CORE_API_KEY || import.meta.env.VITE_GEE_API_KEY || 'dev-key-1'
 
   const res = await fetch(`${baseUrl}${path}`, {
     method: 'POST',

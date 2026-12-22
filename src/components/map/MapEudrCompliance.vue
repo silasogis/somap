@@ -11,6 +11,8 @@ import { Style, Stroke, Fill } from 'ol/style'
 import Draw from 'ol/interaction/Draw'
 import { getArea } from 'ol/sphere'
 import type Polygon from 'ol/geom/Polygon'
+import { resolveGeeTileUrl } from '../../services/geeService'
+import { attachRoiClip } from '../../utils/olLayerClip'
 
 const map = inject<Ref<Map | null>>('olMap')
 const eudrStore = useEudrComplianceStore()
@@ -31,12 +33,14 @@ const roiLayer = new VectorLayer({
   }),
 })
 
-// Camada para renderizar os blocos (Tiles) de satélite/NDVI do Earth Engine
+// Camada para renderizar os blocos (Tiles) de satélite/NDVI ou MapBiomas com recorte client-side na ROI
 const ndviLayer = new TileLayer({
+  className: 'somap-clipped-eudr',
   zIndex: 81,
   opacity: eudrStore.tileOpacity,
   visible: false,
 })
+const detachRoiClip = attachRoiClip(ndviLayer, roiSource)
 
 let drawInteraction: Draw | null = null
 
@@ -165,7 +169,7 @@ watch(
 
 // URL do Tile de satélite ou MapBiomas (dependente de activeLayerMode)
 const activeTileUrl = computed(() => {
-  return eudrStore.activeDisplayTileUrl
+  return resolveGeeTileUrl(eudrStore.activeDisplayTileUrl)
 })
 
 // Atualiza o source da camada de tiles quando a URL mudar
@@ -219,6 +223,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  detachRoiClip()
   if (map?.value) {
     if (drawInteraction) {
       map.value.removeInteraction(drawInteraction)
